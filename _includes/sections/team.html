@@ -33,7 +33,7 @@
             <div class="social-icons">
               <ul class="icons">
                 {% if member.email %}
-                  <li><a href="mailto:{{ member.email }}"><i class="fa-solid fa-envelope"></i></a></li>
+                  <li><a href="mailto:{{ member.email | remove_first: 'mailto:' }}"><i class="fa-solid fa-envelope"></i></a></li>
                 {% endif %}
                 {% if member.twitter %}
                   <li><a href="{{ member.twitter }}" target="_blank"><i class="fa-brands fa-twitter"></i></a></li>

@@ -1,5 +1,7 @@
 ---
-layout: page-no-sidebar
+layout: paper
+slug: marble
+redirect_from: "/research/dynamical systems/geometry/machine learning/computational neuroscience/2023/05/26/MARBLE.html"
 title: "MARBLE: Interpretable representations of neural dynamics using geometric deep learning"
 date: 2023-05-26 13:23
 categories: [dynamical systems, geometry, machine learning, computational neuroscience]
@@ -13,4 +15,18 @@ codeurl: https://github.com/Dynamics-of-Neural-Systems-Lab/MARBLE
 summary: The MARBLE method is a fully unsupervised representation learning approach to obtain interpretable latent representations of neural dynamics. More generally, it introduces a statistical learning paradigm for non-linear dynamical systems based on a decomposition of the dynamical attractor into local flow fields. MARBLE representations achieve state-of-the-art decoding accuracy in neural dynamics and allow comparing computations across biological and artificial neural networks.
 ---
 
-Check out our [Research Briefing](https://www.nature.com/articles/s41592-024-02581-3)!
+## Comparing computations across brains and networks
+
+When an animal makes a decision, or its internal state changes, the activity of large neural populations evolves over time. These population dynamics commonly unfold on low-dimensional neural manifolds. To understand the computations they implement, we need methods that learn the dynamical processes on these manifolds and turn them into interpretable latent representations that are consistent across animals, recording sessions and artificial networks.
+
+## Our approach
+
+MARBLE is an unsupervised representation learning method for neural dynamics. It decomposes the dynamics on the neural manifold into local flow fields and maps them into a common latent space using geometric deep learning. More generally, it introduces a statistical learning paradigm for non-linear dynamical systems, based on decomposing the dynamical attractor into local flow fields.
+
+## What we found
+
+We applied MARBLE to simulated nonlinear dynamical systems, recurrent neural networks, and single-neuron recordings from primates and rodents. In each case, it discovered emergent low-dimensional latent representations that parametrise high-dimensional neural dynamics during gain modulation, decision-making and changes in internal state. These representations are consistent across neural networks and animals, which enables robust comparison of cognitive computations.
+
+In extensive benchmarks, MARBLE achieved state-of-the-art within- and across-animal decoding accuracy compared with current representation learning approaches, with minimal user input. Our results suggest that manifold structure is a powerful inductive bias for developing decoding algorithms and for assimilating data across experiments.
+
+The code is open source on [GitHub](https://github.com/Dynamics-of-Neural-Systems-Lab/MARBLE). For a short overview, see our [Research Briefing](https://www.nature.com/articles/s41592-024-02581-3) in Nature Methods.

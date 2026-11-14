@@ -21,11 +21,10 @@
     var $window = $(window);
 
     /**
-     *  Page Loader
+     *  Page Loader: fade out as soon as the page is ready
+     *  (the CSS transition provides the fade)
      **/
-    setTimeout(function () {
-      $('.page-loader').addClass('load-complete');
-    }, 1500);
+    $('.page-loader').addClass('load-complete');
 
     /**
      *  Parallax with Scrollax.js - Initialization

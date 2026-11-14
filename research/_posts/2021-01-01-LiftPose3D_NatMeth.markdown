@@ -1,5 +1,7 @@
 ---
-layout: page-no-sidebar
+layout: paper
+slug: liftpose3d
+redirect_from: "/research/machine learning/computational neuroscience/2021/05/26/LiftPose3D_NatMeth.html"
 title: "LiftPose3D, a deep learning-based approach for transforming two-dimensional to three-dimensional poses in laboratory animals"
 date: 2021-05-26 13:23
 categories: [machine learning, computational neuroscience]

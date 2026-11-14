@@ -1,0 +1,45 @@
+---
+layout: page-no-sidebar
+---
+{% comment %}
+  Publication page (research/_posts). Shows the figure, authors, venue and
+  links from the front matter, then the post's own text.
+{% endcomment %}
+{% assign venue = page.journal | strip %}
+{% assign yearstring = page.year | append: '' %}
+{% if page.thumb %}
+  {% assign figure = '/images/research/thumbs/' | append: page.thumb %}
+{% elsif page.image %}
+  {% assign figure = '/images/research/' | append: page.image %}
+{% else %}
+  {% assign figure = nil %}
+{% endif %}
+
+<article class="paper">
+
+  <header class="paper-header">
+    {% if figure %}
+    <figure class="paper-figure">
+      <img src="{{ figure | relative_url }}" alt="Figure from {{ page.title | escape }}" width="640" height="640">
+    </figure>
+    {% endif %}
+    <div class="paper-meta">
+      <p class="paper-authors">{{ page.authors | strip }}</p>
+      <p class="paper-venue">
+        <em>{{ venue }}</em>{% unless venue contains yearstring %} ({{ page.year }}){% endunless %}
+      </p>
+      <p class="paper-links">
+        {% if page.paperurl %}<a href="{{ page.paperurl }}">[paper]</a>{% endif %}
+        {% if page.codeurl %}<a href="{{ page.codeurl }}">[code]</a>{% endif %}
+        {% if page.videosummary %}<a href="{{ page.videosummary }}">[video summary]</a>{% endif %}
+      </p>
+    </div>
+  </header>
+
+  <div class="paper-content">
+    {{ content }}
+  </div>
+
+  <p class="paper-back"><a href="{{ '/research.html' | relative_url }}">&larr; All publications</a></p>
+
+</article>

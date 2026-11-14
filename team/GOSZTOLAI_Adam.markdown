@@ -2,7 +2,29 @@
 layout: page-no-sidebar
 title: Adam Gosztolai
 permalink: /team/adamgosztolai/
+description: "Adam Gosztolai, tenure-track Assistant Professor at the AI Institute of the Medical University of Vienna, leads the Dynamics of Neural Systems Laboratory."
+image: /images/avatars/adam.jpg
+schema_type: ProfilePage
 ---
+
+{% assign pi = site.team | where: "linkname", "adamgosztolai" | first %}
+<div class="profile">
+  <div class="profile-photo">
+    <img src="{{ '/images/avatars/' | append: pi.avatar | relative_url }}" alt="Adam Gosztolai" width="400" height="400">
+  </div>
+  <div class="profile-text">
+    <p class="profile-role"><strong>Principal Investigator</strong>, Dynamics of Neural Systems Laboratory<br>
+    Tenure-track Assistant Professor, AI Institute, Medical University of Vienna</p>
+    <p>Adam Gosztolai leads the Dynamics of Neural Systems Laboratory at the AI Institute of the Medical University of Vienna. The lab combines machine learning, geometry and dynamical systems theory to understand how neural populations in brains and AI systems compute. Its methods include <a href="/publications/marble/">MARBLE</a>, a geometric deep learning approach for interpretable representations of neural dynamics, and <a href="/publications/carre-du-champ-flow-matching/">geometry-aware generative models</a>.</p>
+    <p>Adam studied mechanical engineering at University College London and worked as a flight physics engineer at Airbus, before moving to applied mathematics at the University of Cambridge and Imperial College London, where Adam completed an MRes in systems and synthetic biology and a PhD in mathematics. Postdoctoral research at EPFL followed, with Pavan Ramdya, Auke Ijspeert and Pierre Vandergheynst, supported by an HFSP Cross-disciplinary Postdoctoral Fellowship. The lab opened in Vienna in 2024 and is funded by an ERC Starting Grant and a WWTF Vienna Research Group grant.</p>
+    <p class="profile-links">
+      <a href="mailto:{{ pi.email }}">Email</a>
+      <a href="{{ pi.scholar }}">Google Scholar</a>
+      <a href="{{ pi.twitter }}">X (Twitter)</a>
+      <a href="{{ pi.github }}">GitHub</a>
+    </p>
+  </div>
+</div>
 
 ## Brief CV
 <br>

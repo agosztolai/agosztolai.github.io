@@ -1,11 +1,26 @@
 <!-- Site Head -->
 <head>
   <meta charset="utf-8" />
-  <title>{{ page.title | strip_html }}</title>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <link rel="shortcut icon" href="{{ site.baseurl }}/images/logo.png" title="Favicon" />
-  <link href="https://fonts.googleapis.com/css?family=Lato:300,400,700" rel="stylesheet">
+
+  <!-- Title, description, canonical link, social previews, structured data -->
+{% include seo.html %}
+
+  <!-- Icons -->
+  <link rel="icon" href="{{ '/favicon.ico' | relative_url }}" sizes="48x48" />
+  <link rel="icon" type="image/png" href="{{ '/images/favicon-192.png' | relative_url }}" sizes="192x192" />
+  <link rel="apple-touch-icon" href="{{ '/images/apple-touch-icon.png' | relative_url }}" />
+
+  <!-- Web font, loaded without blocking the first paint so the page still shows
+       quickly where Google Fonts is slow or unreachable (e.g. mainland China). -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Lato:300,400,700&display=swap" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Lato:300,400,700&display=swap" /></noscript>
 
   <!-- Importing Styles -->
   <link rel="stylesheet" href="{{ site.baseurl }}/css/style.css">
+
+  <!-- Without JavaScript nothing would remove the loading screen, so hide it -->
+  <noscript><style>.page-loader { display: none; }</style></noscript>
 </head>

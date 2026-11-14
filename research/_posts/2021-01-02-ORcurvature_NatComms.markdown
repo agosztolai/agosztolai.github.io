@@ -1,5 +1,7 @@
 ---
-layout: page-no-sidebar
+layout: paper
+slug: dynamical-ollivier-ricci-curvature
+redirect_from: "/research/dynamical systems/geometry/2021/05/26/ORcurvature_NatComms.html"
 title: "Unfolding the multiscale structure of networks with dynamical Ollivier-Ricci curvature"
 date: 2021-05-26 13:23
 categories: [dynamical systems, geometry]

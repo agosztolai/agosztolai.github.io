@@ -1,5 +1,8 @@
 ---
-layout: page-no-sidebar
+layout: paper
+slug: collective-search-finite-perception
+redirect_from: "/research/dynamical systems/collective behaviour/2019/01/01/Optimal_navigation_FrontPhys.html"
+description: "How much spatial perception does a searcher need? A model of collective search with a finite perceptual range, built on biased random walks and optimal control."
 title: "Collective search with finite perception: transient dynamics and search efficiency"
 date: 2019-01-01 00:00
 categories: [dynamical systems, collective behaviour]

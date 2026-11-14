@@ -1,5 +1,8 @@
 ---
-layout: page-no-sidebar
+layout: paper
+slug: chemotaxis-cellular-memory
+redirect_from: "/research/dynamical systems/collective behaviour/2020/01/01/Chemotaxis_CommsPhys.html"
+description: "How memory helps microscopic swimmers navigate: cellular memory enhances bacterial chemotactic navigation in rugged environments."
 title: "Cellular memory enhances bacterial chemotactic navigation in rugged environments"
 date: 2020-01-01 00:00
 categories: [dynamical systems, collective behaviour]

@@ -1,11 +1,22 @@
 ---
 layout: page
 title: Publications
+description: "Publications of the Dynamics of Neural Systems Laboratory, Medical University of Vienna: machine learning, geometry, dynamical systems and computational neuroscience."
+schema_type: CollectionPage
 ---
 
 {% assign research_posts = site.posts | where: "categories", "research" %}
 {% assign by_date = research_posts | sort: "date" | reverse %}
 {% assign years = by_date | map: "year" | uniq | sort | reverse %}
+
+{% comment %}
+The category links in the sidebar point here as research.html#topic-<category>.
+The script at the bottom then shows only the papers in that category.
+{% endcomment %}
+<p class="publication-filter" id="publication-filter" hidden>
+  Showing publications on <strong id="publication-filter-name"></strong>
+  &middot; <a href="{{ '/research.html' | relative_url }}" id="publication-filter-clear">show all</a>
+</p>
 
 <ul class="publication-list">
 {% for y in years %}
@@ -22,7 +33,7 @@ title: Publications
         {% assign thumbnail = nil %}
       {% endif %}
 
-    <li class="publication">
+    <li class="publication" data-topics="{% for category in post.categories %}{{ category | slugify }} {% endfor %}">
 
       {% if thumbnail %}
       <div class="publication-thumb">
@@ -51,3 +62,48 @@ title: Publications
   {% endfor %}
 {% endfor %}
 </ul>
+
+<script>
+  // Filter the list by category when the address ends in #topic-<category>.
+  // Without JavaScript the full list is shown.
+  (function () {
+    var names = {
+      {%- for category in site.categories %}
+      {{ category[0] | slugify | jsonify }}: {{ category[0] | jsonify }}{% unless forloop.last %},{% endunless %}
+      {%- endfor %}
+    };
+    var items = document.querySelectorAll('.publication-list .publication');
+    var bar = document.getElementById('publication-filter');
+    var label = document.getElementById('publication-filter-name');
+    var clear = document.getElementById('publication-filter-clear');
+    var start = document.getElementById('start');
+
+    function currentTopic() {
+      var match = window.location.hash.match(/^#topic-(.+)$/);
+      return match && names.hasOwnProperty(match[1]) ? match[1] : null;
+    }
+
+    function apply(scroll) {
+      var topic = currentTopic();
+      for (var i = 0; i < items.length; i++) {
+        var topics = ' ' + items[i].getAttribute('data-topics') + ' ';
+        items[i].hidden = !!topic && topics.indexOf(' ' + topic + ' ') === -1;
+      }
+      bar.hidden = !topic;
+      if (topic) label.textContent = names[topic];
+      var links = document.querySelectorAll('.categories-box a[data-topic]');
+      for (var j = 0; j < links.length; j++) {
+        links[j].parentNode.classList.toggle('current', links[j].getAttribute('data-topic') === topic);
+      }
+      if (topic && scroll && start) start.scrollIntoView();
+    }
+
+    clear.addEventListener('click', function (event) {
+      event.preventDefault();
+      history.pushState(null, '', window.location.pathname);
+      apply(false);
+    });
+    window.addEventListener('hashchange', function () { apply(true); });
+    apply(true);
+  })();
+</script>

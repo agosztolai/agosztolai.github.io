@@ -1,0 +1,13 @@
+# Jekyll build output and caches. GitHub Pages builds the site from the
+# source files itself, so these never need to be committed.
+_site/
+.jekyll-cache/
+.jekyll-metadata
+.sass-cache/
+
+# Bundler
+.bundle/
+vendor/
+
+# macOS Finder metadata
+.DS_Store

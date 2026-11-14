@@ -160,3 +160,13 @@ aside.site-sidebar {
   }
 
 }
+
+// Category currently shown on the Publications page
+aside.site-sidebar .categories-widget .widget-content ul.categories-box li.current a {
+  color: $primary;
+
+  .cat-count {
+    color: $white;
+    background: $primary;
+  }
+}

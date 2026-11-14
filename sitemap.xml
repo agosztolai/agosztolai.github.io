@@ -1,0 +1,28 @@
+---
+layout: null
+sitemap: false
+---
+{%- comment -%}
+  List of pages for search engines. Built automatically on every deploy.
+  Left out: pages with `sitemap: false` or `noindex: true` in their front
+  matter, and research posts that have no body text yet (see _includes/seo.html).
+{%- endcomment -%}
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{%- for p in site.html_pages %}
+  {%- if p.sitemap == false or p.noindex %}{% continue %}{% endif %}
+  <url>
+    <loc>{{ p.url | replace: "/index.html", "/" | absolute_url | xml_escape }}</loc>
+  </url>
+{%- endfor %}
+{%- for post in site.posts %}
+  {%- if post.sitemap == false or post.noindex %}{% continue %}{% endif %}
+  {%- if post.categories contains "research" %}
+    {%- assign body_text = post.content | strip_html | strip %}
+    {%- if body_text == "" %}{% continue %}{% endif %}
+  {%- endif %}
+  <url>
+    <loc>{{ post.url | absolute_url | xml_escape }}</loc>
+  </url>
+{%- endfor %}
+</urlset>

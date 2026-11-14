@@ -281,3 +281,21 @@
     }
   }
 }
+
+// Page titles in the header are <h1> elements (the main heading search engines
+// look for) but keep the size the theme gives <h2> at every screen width.
+header.site-header .header-banner h1.header-title {
+  font-size: 2.1875rem;
+}
+
+@media (max-width: 1000px) and (min-width: 550px) {
+  header.site-header .header-banner .heading-title h1.header-title {
+    font-size: 1.75rem;
+  }
+}
+
+@media (max-width: 550px) {
+  header.site-header .header-banner .heading-title h1.header-title {
+    font-size: 1.3rem;
+  }
+}

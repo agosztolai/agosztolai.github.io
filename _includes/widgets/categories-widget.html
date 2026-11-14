@@ -14,13 +14,13 @@
       {% if cat_list.first[0] == null %}
         {% for category in cat_list %}
           {% unless category contains "news" %}
-            <li><a href="{{ site.baseurl }}/category/{{ category | slugify }}">{{ category }} <span class="cat-count">{{ cat_list[category].size }}</span></a></li>
+            <li><a href="{{ site.baseurl }}/research.html#topic-{{ category | slugify }}" data-topic="{{ category | slugify }}">{{ category }} <span class="cat-count">{{ cat_list[category].size }}</span></a></li>
           {% endunless %}
         {% endfor %}
       {% else %}
         {% for category in cat_list %}
           {% unless category contains "news" %}
-            <li><a href="{{ site.baseurl }}/category/{{ category[0] | slugify }}">{{ category[0] }} <span class="cat-count">{{ category[1].size }}</span></a></li>
+            <li><a href="{{ site.baseurl }}/research.html#topic-{{ category[0] | slugify }}" data-topic="{{ category[0] | slugify }}">{{ category[0] }} <span class="cat-count">{{ category[1].size }}</span></a></li>
           {% endunless %}
         {% endfor %}
       {% endif %}

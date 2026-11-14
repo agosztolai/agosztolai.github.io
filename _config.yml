@@ -2,7 +2,8 @@
 #
 
 # Information for compile
-exclude: ["Gemfile", "README.md"]
+# (tools/ holds a local helper script that should not be published)
+exclude: ["Gemfile", "Gemfile.lock", "README.md", "tools"]
 
 # Sass configuration
 sass:
@@ -16,8 +17,10 @@ collections:
     output: true
     permalink: /news/:title/
 
-# the base hostname & protocol for your site
-url: "http://localhost:4000"
+# The base hostname & protocol for the live site. Used for canonical links,
+# the sitemap and social previews, so it must be the public address.
+# `jekyll serve` swaps in http://localhost:4000 automatically when run locally.
+url: "https://www.gosztolai-lab.org"
 
 ####################################
 ######   Optional Features    ######
@@ -28,14 +31,17 @@ smooth-scroll: false
 ###########   Plugins    ###########
 ####################################
 plugins:
-  - jekyll-archives
+  - jekyll-redirect-from   # old paper URLs -> /publications/... (supported by GitHub Pages)
 
-jekyll-archives:
-  enabled:
-    - categories
-  layout: "archive"
-  permalinks:
-    category: "/category/:name/"
+# Publication pages (research/_posts) use the `paper` layout and live at
+# /publications/<slug>/. Give each post a short `slug:` in its front matter.
+defaults:
+  - scope:
+      path: "research"
+      type: "posts"
+    values:
+      layout: paper
+      permalink: /publications/:slug/
 
 #######################################################
 ###############   HEADER INFORMATIONS   ###############
@@ -46,6 +52,13 @@ title: Dynamics of Neural Systems Laboratory
 lang: en-US
 header-title: <strong>D</strong>ynamics <br> <strong>O</strong>f <br> <strong>N</strong>eural <br> <strong>S</strong>ystems <br> Laboratory
 header-tagline: Medical University of Vienna
+
+# Default search-result snippet (meta description) and social-preview text.
+# Not shown on the page. Keep it under ~160 characters. Pages can override it
+# with `description:` in their front matter. More SEO settings: _data/seo.yml
+description: >-
+  Computational neuroscience & machine learning lab at MedUni Vienna: geometric
+  deep learning, generative models, dynamical systems. Master's students welcome.
 
 ####################################
 ######   CTA Header Buttons   ######
@@ -86,6 +99,9 @@ future: true
 #####################################
 about-title: Our Mission
 about-description: |
+  We are a computational neuroscience and machine learning lab at the Institute of Artificial
+  Intelligence of the Medical University of Vienna, Austria.
+  <br><br>
   Our brains and AI systems solve computational challenges in a distributed manner, across neurons and 
   across brain areas, encoded in the collective activity of neural populations. Our research seeks to 
   understand the dynamical processes underpinning neural computations to derive algorithmic principles 
@@ -98,8 +114,12 @@ about-description: |
   1. Developing novel methods using theoretical machine learning, geometry and dynamical systems theory 
   for discovering better models of how the brain works.
   <br>
-  2. Reverse-engineering the dynamical systems that underpin cognitive processes to develop more advanced 
+  2. Reverse-engineering the dynamical systems that underpin cognitive processes to develop more advanced
   AI systems that benefit clinical applications such as brain-machine interfaces.
+  <br><br>
+  Our methods span geometric deep learning, generative models (flow matching and diffusion processes),
+  Gaussian processes and network theory, and we apply them to neural recordings from rodents, primates
+  and humans.
 
 #####################################
 ############  Research  #############

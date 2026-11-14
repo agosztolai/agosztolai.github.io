@@ -1,0 +1,307 @@
+{%- comment -%}
+  Search-engine and social-sharing metadata, included in <head> on every page.
+
+  Optional per-page front matter:
+    seo_title:    replaces the whole <title> (default: "Page title | Site title")
+    description:  search-result snippet (default: paper summary, news excerpt,
+                  citation, or `description` from _config.yml)
+    image:        social-preview image, e.g. /images/avatars/adam.jpg
+    noindex:      true keeps the page out of search results
+    schema_type:  ProfilePage (PI page) or CollectionPage (publication list)
+
+  Research posts with no body text are kept out of search results automatically
+  (they would be empty pages); they become indexable as soon as text is added.
+  Site-wide settings live in _data/seo.yml.
+{%- endcomment -%}
+{%- assign seo = site.data.seo -%}
+{%- assign home_url = "/" | absolute_url -%}
+{%- assign org_id = home_url | append: "#lab" -%}
+{%- assign website_id = home_url | append: "#website" -%}
+{%- assign pi = site.team | where: "linkname", seo.pi.linkname | first -%}
+{%- assign pi_url = "/team/" | append: seo.pi.linkname | append: "/" | absolute_url -%}
+{%- assign pi_id = pi_url | append: "#person" -%}
+
+{%- comment -%} ---- What kind of page is this? ---- {%- endcomment -%}
+{%- assign is_home = false -%}
+{%- if page.url == "/" or page.url == "/index.html" -%}{%- assign is_home = true -%}{%- endif -%}
+{%- assign is_paper = false -%}
+{%- assign is_news = false -%}
+{%- if page.collection == "posts" -%}
+  {%- if page.categories contains "research" -%}
+    {%- assign is_paper = true -%}
+  {%- elsif page.categories contains "news" -%}
+    {%- assign is_news = true -%}
+  {%- endif -%}
+{%- endif -%}
+
+{%- comment -%} ---- Title ---- {%- endcomment -%}
+{%- if page.seo_title -%}
+  {%- assign seo_title = page.seo_title -%}
+{%- elsif is_home or page.title == nil -%}
+  {%- assign seo_title = site.title | append: " | " | append: site.header-tagline -%}
+{%- else -%}
+  {%- assign seo_title = page.title | append: " | " | append: site.title -%}
+{%- endif -%}
+{%- assign seo_title = seo_title | strip_html | normalize_whitespace | strip -%}
+{%- assign share_title = page.title | default: site.title | strip_html | normalize_whitespace | strip -%}
+
+{%- comment -%} ---- Description ---- {%- endcomment -%}
+{%- assign year_text = page.year | append: "" -%}
+{%- if page.description -%}
+  {%- assign seo_description = page.description -%}
+{%- elsif page.summary -%}
+  {%- assign seo_description = page.summary -%}
+{%- elsif is_news -%}
+  {%- assign seo_description = page.excerpt -%}
+{%- elsif is_paper -%}
+  {%- assign venue = page.journal | strip -%}
+  {%- capture seo_description -%}{{ page.authors | strip }} {{ venue }}{% unless venue contains year_text %} ({{ year_text }}){% endunless %}.{%- endcapture -%}
+{%- else -%}
+  {%- assign seo_description = site.description -%}
+{%- endif -%}
+{%- assign seo_description = seo_description | strip_html | normalize_whitespace | strip -%}
+{%- assign description_words = seo_description | split: " " -%}
+{%- if description_words.size > 30 -%}
+  {%- assign seo_description = seo_description | truncatewords: 30 -%}
+{%- endif -%}
+
+{%- comment -%} ---- Canonical address (one URL per page, without index.html) ---- {%- endcomment -%}
+{%- assign canonical = page.url | replace: "/index.html", "/" | absolute_url -%}
+
+{%- comment -%} ---- Social-preview image ---- {%- endcomment -%}
+{%- assign seo_image = nil -%}
+{%- if page.image -%}
+  {%- assign image_first_char = page.image | slice: 0 -%}
+  {%- if image_first_char == "/" or page.image contains "://" -%}
+    {%- assign seo_image = page.image -%}
+  {%- elsif is_news -%}
+    {%- assign seo_image = "/images/news/" | append: page.image -%}
+  {%- endif -%}
+{%- endif -%}
+{%- if seo_image == nil and is_paper -%}
+  {%- if page.thumb -%}
+    {%- assign seo_image = "/images/research/thumbs/" | append: page.thumb -%}
+  {%- elsif page.image -%}
+    {%- assign seo_image = "/images/research/" | append: page.image -%}
+  {%- endif -%}
+{%- endif -%}
+{%- assign seo_image_is_default = false -%}
+{%- if seo_image == nil -%}
+  {%- assign seo_image = seo.default-image -%}
+  {%- assign seo_image_is_default = true -%}
+{%- endif -%}
+{%- assign seo_image = seo_image | absolute_url -%}
+
+{%- comment -%} ---- Keep empty pages out of search results ---- {%- endcomment -%}
+{%- assign robots = nil -%}
+{%- if page.noindex -%}
+  {%- assign robots = "noindex, follow" -%}
+{%- elsif is_paper -%}
+  {%- assign body_text = page.content | strip_html | strip -%}
+  {%- if body_text == "" -%}{%- assign robots = "noindex, follow" -%}{%- endif -%}
+{%- endif -%}
+
+{%- assign og_type = "website" -%}
+{%- if is_paper or is_news -%}{%- assign og_type = "article" -%}{%- endif -%}
+{%- if page.schema_type == "ProfilePage" -%}{%- assign og_type = "profile" -%}{%- endif -%}
+{%- assign twitter_handle = site.twitter | split: "/" | last -%}
+  <title>{{ seo_title | escape }}</title>
+  <meta name="description" content="{{ seo_description | escape }}" />
+  <link rel="canonical" href="{{ canonical }}" />
+{%- if robots %}
+  <meta name="robots" content="{{ robots }}" />
+{%- endif %}
+
+  <!-- Social previews (Open Graph: LinkedIn, Facebook, WeChat, Slack; Twitter/X) -->
+  <meta property="og:site_name" content="{{ site.title | escape }}" />
+  <meta property="og:title" content="{{ share_title | escape }}" />
+  <meta property="og:description" content="{{ seo_description | escape }}" />
+  <meta property="og:url" content="{{ canonical }}" />
+  <meta property="og:type" content="{{ og_type }}" />
+  <meta property="og:locale" content="{{ site.lang | default: 'en-US' | replace: '-', '_' }}" />
+  <meta property="og:image" content="{{ seo_image }}" />
+{%- if seo_image_is_default %}
+  <meta property="og:image:width" content="{{ seo.default-image-width }}" />
+  <meta property="og:image:height" content="{{ seo.default-image-height }}" />
+{%- endif %}
+  <meta property="og:image:alt" content="{{ share_title | escape }}" />
+{%- if is_news %}
+  <meta property="article:published_time" content="{{ page.date | date_to_xmlschema }}" />
+{%- endif %}
+  <meta name="twitter:card" content="{% if seo_image_is_default %}summary_large_image{% else %}summary{% endif %}" />
+{%- if twitter_handle and twitter_handle != "" %}
+  <meta name="twitter:site" content="@{{ twitter_handle }}" />
+{%- endif %}
+
+{%- comment -%} ---- Search-engine ownership verification ---- {%- endcomment -%}
+{%- if seo.verification.google %}
+  <meta name="google-site-verification" content="{{ seo.verification.google }}" />
+{%- endif %}
+{%- if seo.verification.bing %}
+  <meta name="msvalidate.01" content="{{ seo.verification.bing }}" />
+{%- endif %}
+{%- if seo.verification.baidu %}
+  <meta name="baidu-site-verification" content="{{ seo.verification.baidu }}" />
+{%- endif %}
+{%- if seo.verification.naver %}
+  <meta name="naver-site-verification" content="{{ seo.verification.naver }}" />
+{%- endif %}
+{%- if seo.verification.yandex %}
+  <meta name="yandex-verification" content="{{ seo.verification.yandex }}" />
+{%- endif %}
+
+{%- comment -%} ---- Structured data (schema.org JSON-LD) ---- {%- endcomment -%}
+{%- assign topics = site.portfolio-categories -%}
+{%- assign pi_links = "" | split: "" -%}
+{%- if pi.scholar -%}{%- assign pi_links = pi_links | push: pi.scholar -%}{%- endif -%}
+{%- if pi.twitter -%}{%- assign pi_links = pi_links | push: pi.twitter -%}{%- endif -%}
+{%- if pi.github -%}{%- assign pi_links = pi_links | push: pi.github -%}{%- endif -%}
+{%- assign city_parts = site.contact-city | split: " " %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "ResearchOrganization",
+        "@id": {{ org_id | jsonify }},
+        "name": {{ site.title | jsonify }},
+        "alternateName": {{ seo.lab.alternate-name | jsonify }},
+        "url": {{ home_url | jsonify }},
+        "logo": {{ seo.lab.logo | absolute_url | jsonify }},
+        "image": {{ seo.default-image | absolute_url | jsonify }},
+        "description": {{ site.description | strip | jsonify }},
+        "email": {{ site.contact-email | jsonify }},
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": {{ site.contact-street | jsonify }},
+          "postalCode": {{ city_parts | first | jsonify }},
+          "addressLocality": {{ city_parts | last | jsonify }},
+          "addressCountry": {{ site.contact-country | jsonify }}
+        },
+        "parentOrganization": {
+          "@type": "Organization",
+          "name": {{ site.contact-institute | jsonify }},
+          "parentOrganization": {
+            "@type": "CollegeOrUniversity",
+            "name": {{ seo.lab.university | jsonify }},
+            "url": {{ seo.lab.university-url | jsonify }}
+          }
+        },
+        "founder": { "@id": {{ pi_id | jsonify }} },
+        "knowsAbout": {{ topics | jsonify }},
+        "funder": [
+          {%- for funder in seo.lab.funders %}
+          { "@type": "Organization", "name": {{ funder.name | jsonify }}, "url": {{ funder.url | jsonify }} }{% unless forloop.last %},{% endunless %}
+          {%- endfor %}
+        ],
+        "sameAs": {{ seo.lab.same-as | jsonify }}
+      }
+{%- if is_home %},
+      {
+        "@type": "WebSite",
+        "@id": {{ website_id | jsonify }},
+        "url": {{ home_url | jsonify }},
+        "name": {{ site.title | jsonify }},
+        "alternateName": {{ seo.lab.alternate-name | jsonify }},
+        "inLanguage": "en",
+        "publisher": { "@id": {{ org_id | jsonify }} }
+      }
+{%- endif %}
+{%- if is_home or page.schema_type == "ProfilePage" %},
+      {
+        "@type": "Person",
+        "@id": {{ pi_id | jsonify }},
+        "name": {{ pi.name | jsonify }},
+        "url": {{ pi_url | jsonify }},
+        "image": {{ "/images/avatars/" | append: pi.avatar | absolute_url | jsonify }},
+        "jobTitle": {{ seo.pi.job-title | jsonify }},
+        "email": {{ pi.email | jsonify }},
+        "worksFor": { "@id": {{ org_id | jsonify }} },
+        "affiliation": {
+          "@type": "CollegeOrUniversity",
+          "name": {{ seo.lab.university | jsonify }},
+          "url": {{ seo.lab.university-url | jsonify }}
+        },
+        "alumniOf": [
+          {%- for school in seo.pi.alumni-of %}
+          { "@type": "CollegeOrUniversity", "name": {{ school | jsonify }} }{% unless forloop.last %},{% endunless %}
+          {%- endfor %}
+        ],
+        "knowsAbout": {{ topics | jsonify }},
+        "sameAs": {{ pi_links | jsonify }}
+      }
+{%- endif %}
+{%- if page.schema_type == "ProfilePage" %},
+      {
+        "@type": "ProfilePage",
+        "@id": {{ canonical | jsonify }},
+        "url": {{ canonical | jsonify }},
+        "name": {{ seo_title | jsonify }},
+        "description": {{ seo_description | jsonify }},
+        "mainEntity": { "@id": {{ pi_id | jsonify }} },
+        "isPartOf": { "@id": {{ website_id | jsonify }} }
+      }
+{%- endif %}
+{%- if page.schema_type == "CollectionPage" %}
+{%- assign listed_papers = site.posts | where: "categories", "research" | sort: "date" | reverse %},
+      {
+        "@type": "CollectionPage",
+        "@id": {{ canonical | jsonify }},
+        "url": {{ canonical | jsonify }},
+        "name": {{ seo_title | jsonify }},
+        "description": {{ seo_description | jsonify }},
+        "isPartOf": { "@id": {{ website_id | jsonify }} },
+        "about": { "@id": {{ org_id | jsonify }} },
+        "hasPart": [
+          {%- for paper in listed_papers %}
+          { "@type": "ScholarlyArticle", "name": {{ paper.title | strip | jsonify }}, "url": {{ paper.paperurl | jsonify }}, "datePublished": {{ paper.year | append: "" | jsonify }} }{% unless forloop.last %},{% endunless %}
+          {%- endfor %}
+        ]
+      }
+{%- endif %}
+{%- if is_paper %}
+{%- assign paper_keywords = "" | split: "" %}
+{%- for category in page.categories %}{% unless category == "research" %}{% assign paper_keywords = paper_keywords | push: category %}{% endunless %}{% endfor %}
+{%- assign author_names = page.authors | strip | split: "., " %},
+      {
+        "@type": "ScholarlyArticle",
+        "@id": {{ canonical | append: "#article" | jsonify }},
+        "name": {{ page.title | strip | jsonify }},
+        "headline": {{ page.title | strip | jsonify }},
+        "url": {{ canonical | jsonify }},
+        "mainEntityOfPage": {{ canonical | jsonify }},
+        {%- if page.paperurl %}
+        "sameAs": {{ page.paperurl | jsonify }},
+        {%- endif %}
+        "datePublished": {{ year_text | jsonify }},
+        "author": [
+          {%- for raw_author in author_names %}
+          {%- assign author_name = raw_author | strip %}
+          {%- assign last_char = author_name | slice: -1 %}
+          {%- unless last_char == "." %}{% assign author_name = author_name | append: "." %}{% endunless %}
+          { "@type": "Person", "name": {{ author_name | jsonify }} }{% unless forloop.last %},{% endunless %}
+          {%- endfor %}
+        ],
+        "image": {{ seo_image | jsonify }},
+        "description": {{ seo_description | jsonify }},
+        "keywords": {{ paper_keywords | join: ", " | jsonify }},
+        "sourceOrganization": { "@id": {{ org_id | jsonify }} }
+      }
+{%- endif %}
+{%- if is_news %},
+      {
+        "@type": "NewsArticle",
+        "@id": {{ canonical | append: "#article" | jsonify }},
+        "headline": {{ page.title | strip | jsonify }},
+        "url": {{ canonical | jsonify }},
+        "mainEntityOfPage": {{ canonical | jsonify }},
+        "datePublished": {{ page.date | date_to_xmlschema | jsonify }},
+        "image": [{{ seo_image | jsonify }}],
+        "description": {{ seo_description | jsonify }},
+        "author": { "@type": "Organization", "name": {{ site.title | jsonify }}, "url": {{ home_url | jsonify }} },
+        "publisher": { "@id": {{ org_id | jsonify }} }
+      }
+{%- endif %}
+    ]
+  }
+  </script>

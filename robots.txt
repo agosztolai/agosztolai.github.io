@@ -1,0 +1,11 @@
+---
+layout: null
+sitemap: false
+---
+# All crawlers are welcome, including the ones behind AI search tools
+# (ChatGPT, Perplexity, Gemini, Claude) that students increasingly use to
+# find labs.
+User-agent: *
+Allow: /
+
+Sitemap: {{ "/sitemap.xml" | absolute_url }}

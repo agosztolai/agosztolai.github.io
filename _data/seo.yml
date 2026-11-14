@@ -1,0 +1,48 @@
+# Search-engine settings, read by _includes/seo.html.
+# Nothing in this file is displayed on the pages themselves.
+
+# ---------------------------------------------------------------------------
+# Site-ownership verification codes.
+# Paste only the code (the value of content="..."), not the whole <meta> tag.
+# Leave blank if you verify another way (e.g. a DNS record).
+# ---------------------------------------------------------------------------
+verification:
+  google:   # Google Search Console  -> https://search.google.com/search-console
+  bing:     # Bing Webmaster Tools   -> https://www.bing.com/webmasters (also feeds DuckDuckGo, Yahoo, Ecosia, ChatGPT search)
+  baidu:    # Baidu Search Resource Platform -> https://ziyuan.baidu.com (mainland China)
+  naver:    # Naver Search Advisor   -> https://searchadvisor.naver.com (South Korea)
+  yandex:   # Yandex Webmaster       -> https://webmaster.yandex.com
+
+# Image used when a page is shared on X/Twitter, LinkedIn, Slack, WeChat etc.
+# and the page has no image of its own (1200x630 works best).
+default-image: /images/social-card.png
+default-image-width: 1200
+default-image-height: 630
+
+# ---------------------------------------------------------------------------
+# Facts for the machine-readable description of the lab (schema.org JSON-LD).
+# Name, address, email and research topics are taken from _config.yml.
+# ---------------------------------------------------------------------------
+lab:
+  alternate-name: Gosztolai Lab
+  logo: /images/logo.png
+  university: Medical University of Vienna
+  university-url: https://www.meduniwien.ac.at
+  same-as:
+    - https://github.com/Dynamics-of-Neural-Systems-Lab
+  funders:
+    - name: European Research Council (ERC)
+      url: https://erc.europa.eu
+    - name: Vienna Science and Technology Fund (WWTF)
+      url: https://www.wwtf.at
+
+# Principal investigator. Name, photo, email and profile links come from the
+# matching entry in the `team:` list of _config.yml.
+pi:
+  linkname: adamgosztolai
+  job-title: Tenure-track Assistant Professor
+  alumni-of:
+    - Imperial College London
+    - University of Cambridge
+    - University College London
+    - École polytechnique fédérale de Lausanne (EPFL)

@@ -242,3 +242,64 @@ section.team-section {
 //   }
 
 // }
+
+/**
+ *  PI profile page (team/GOSZTOLAI_Adam.markdown)
+ **/
+.profile {
+  display: flex;
+  align-items: flex-start;
+  gap: 30px;
+  margin-bottom: 40px;
+
+  // Responsive Media
+  @media (max-width: 600px) {
+    display: block;
+  }
+
+  .profile-photo {
+    flex: 0 0 200px;
+    width: 200px;
+    height: 200px;
+    overflow: hidden;
+    border-radius: 10px;
+    background: #f0f0f0;
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    // Responsive Media
+    @media (max-width: 600px) {
+      margin-bottom: 20px;
+    }
+  }
+
+  .profile-text {
+    flex: 1 1 auto;
+    min-width: 0;
+    line-height: 1.6;
+
+    p {
+      margin-bottom: 1em;
+    }
+  }
+
+  .profile-role {
+    color: $secondary;
+  }
+
+  .profile-links a {
+    color: $primary;
+    margin-right: 14px;
+    white-space: nowrap;
+
+    &:hover,
+    &:active {
+      color: darken($primary, 15%);
+    }
+  }
+}

@@ -4,7 +4,7 @@
   <!-- Parallax Header Image -->
   <div class="parallax-wrapper">
     <div class="cover" data-scrollax="properties: { 'translateY': '48%' }">
-      <img src="{{ site.baseurl }}/images/header-image.jpg" />
+      <img src="{{ site.baseurl }}/images/header-image-web.jpg" alt="" fetchpriority="high" />
     </div>
   </div>
 
@@ -15,7 +15,7 @@
 
       <!-- Logo -->
       <div class="col-sm-2 col-xs-4 logo child-center-v">
-        <a href="{{ site.baseurl }}/index.html"><img src="{{ site.baseurl }}/images/logo.svg" width="100"
+        <a href="{{ site.baseurl }}/"><img src="{{ site.baseurl }}/images/logo.svg" width="100"
             alt="Dynamics of Neural Systems Lab Logo"></a>
       </div>
 
@@ -35,14 +35,14 @@
         <!-- Navigation Menu -->
         <nav id="navMenu" class="nav-menu">
           <ul class="menu">
-            <li><a href="{{ site.baseurl }}/index.html#home">Home</a></li>
-            <li><a href="{{ site.baseurl }}/index.html#about">About</a></li>
-            <li><a href="{{ site.baseurl }}/index.html#research">Research</a></li>
+            <li><a href="{{ site.baseurl }}/#home">Home</a></li>
+            <li><a href="{{ site.baseurl }}/#about">About</a></li>
+            <li><a href="{{ site.baseurl }}/#research">Research</a></li>
             <li><a href="{{ site.baseurl }}/research.html">Publications</a></li>
-            <li><a href="{{ site.baseurl }}/index.html#team">Team</a></li>
-            <li><a href="{{ site.baseurl }}/index.html#news">News</a></li>
+            <li><a href="{{ site.baseurl }}/#team">Team</a></li>
+            <li><a href="{{ site.baseurl }}/#news">News</a></li>
             <li><a href="{{ site.baseurl }}/group-life.html">Group life</a></li>
-            <li><a href="{{ site.baseurl }}/index.html#contact">Contact</a></li>
+            <li><a href="{{ site.baseurl }}/#contact">Contact</a></li>
           </ul>
         </nav>
 
@@ -57,14 +57,10 @@
 
         <!-- Heading Title -->
         <div class="row heading-title">
-          <h2>
-            {% if page.tagline == null %}
-            {{ page.type }}
-            {% else %}
-            {{ page.tagline }}
-            {% endif %}
-          </h2>
-          <h2 class="thin">{{ page.title }}</h2>
+          {% if page.tagline or page.type %}
+          <h2>{{ page.tagline | default: page.type }}</h2>
+          {% endif %}
+          <h1 class="thin header-title">{{ page.title }}</h1>
         </div>
 
       </div>

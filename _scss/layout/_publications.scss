@@ -103,3 +103,123 @@ ul.publication-list {
     }
   }
 }
+
+// Papers hidden by the category filter on the Publications page
+ul.publication-list li.publication[hidden] {
+  display: none;
+}
+
+// "Showing publications on ..." note above a filtered list
+.publication-filter {
+  margin: 0 0 30px;
+  padding: 15px 20px;
+  background: $light-blue;
+  border-radius: 3px;
+  font-size: 0.95rem;
+  line-height: 1.5;
+
+  &[hidden] {
+    display: none;
+  }
+
+  a {
+    color: $primary;
+
+    &:hover,
+    &:active {
+      color: darken($primary, 15%);
+    }
+  }
+}
+
+/**
+ *  Publication page (layout: paper)
+ **/
+article.paper {
+
+  .paper-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 30px;
+    padding-bottom: 30px;
+    margin-bottom: 30px;
+    border-bottom: 1px solid $light-gray;
+
+    // Responsive Media
+    @media (max-width: 600px) {
+      display: block;
+    }
+  }
+
+  .paper-figure {
+    flex: 0 0 220px;
+    width: 220px;
+    margin: 0;
+
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      background: $white;
+      border: 1px solid $light-gray;
+      border-radius: 3px;
+    }
+
+    // Responsive Media
+    @media (max-width: 600px) {
+      width: 180px;
+      margin-bottom: 20px;
+    }
+  }
+
+  .paper-meta {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .paper-authors,
+  .paper-venue,
+  .paper-links {
+    font-size: 1rem;
+    line-height: 1.5;
+    margin: 0 0 8px;
+  }
+
+  .paper-venue {
+    color: $text-gray;
+  }
+
+  .paper-links {
+    margin-bottom: 0;
+
+    a {
+      color: $primary;
+      margin-right: 10px;
+      white-space: nowrap;
+
+      &:hover,
+      &:active {
+        color: darken($primary, 15%);
+      }
+    }
+  }
+
+  .paper-content {
+    line-height: 1.6;
+
+    p {
+      margin-bottom: 1em;
+    }
+  }
+
+  .paper-back {
+    margin-top: 40px;
+    font-size: 0.95rem;
+
+    a {
+      color: $primary;
+    }
+  }
+}

@@ -1,6 +1,7 @@
 ---
 layout: page
 title: Lab News
+description: "News from the Dynamics of Neural Systems Laboratory, Medical University of Vienna: grants, fellowships and lab updates."
 ---
 
 {% for post in site.posts %}
@@ -12,7 +13,7 @@ title: Lab News
       <!-- Article Header -->
       <header class="article-header">
         <div class="img-wrap">
-          <img src="{{ site.baseurl }}/images/news/{{ post.image }}">
+          <img src="{{ site.baseurl }}/images/news/{{ post.image }}" alt="{{ post.title | escape }}" loading="lazy">
         </div>
         <div class="article-title">
           <h3 class="category">{{ post.categories | first }}</h3>
