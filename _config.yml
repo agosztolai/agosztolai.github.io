@@ -133,9 +133,9 @@ portfolio:
   # Portfolio Item
   - title: Interpretable representation of neural dynamics using unsupervised geometric deep learning
     categories: [dynamical systems, geometry, machine learning, computational neuroscience]
-    journal: under review
+    journal: Nature Methods, 2025
     image: MARBLE.jpg
-    url: "https://www.researchsquare.com/article/rs-2882348/v1"
+    url: "https://www.nature.com/articles/s41592-024-02582-2"
 
   # Portfolio Item
   - title: Estimating three-dimensional animal poses using a single camera
