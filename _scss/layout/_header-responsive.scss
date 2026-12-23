@@ -10,6 +10,13 @@
   display: none;
 }
 
+// Small desktops: tighter menu spacing so all items stay on one line
+@media (min-width: 1001px) and (max-width: 1199px) {
+  header.site-header .site-navigation-bar .navigation-bar nav.nav-menu ul li:not(:last-child) {
+    margin-right: 20px;
+  }
+}
+
 @media (max-width: 1000px) {
 
   // Site Header Mobile
