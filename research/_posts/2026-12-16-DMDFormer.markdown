@@ -8,5 +8,6 @@ categories: [dynamical systems, machine learning, computational neuroscience]
 authors: Gupta, D., Peach, R. L., Gosztolai, A.
 journal: arXiv
 year: 2026
+thumb: dmdformer.jpg
 paperurl: https://arxiv.org/abs/2612.26736
 ---
